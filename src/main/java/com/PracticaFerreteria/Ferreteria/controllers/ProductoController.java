@@ -13,7 +13,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller("api/productos")
+@RestController
+@RequestMapping("api/productos")
 public class ProductoController {
 
     private final IProductoService _service;
