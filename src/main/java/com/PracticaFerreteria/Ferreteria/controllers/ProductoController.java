@@ -13,8 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController
-@RequestMapping("api/productos")
+@Controller("api/productos")
 public class ProductoController {
 
     private final IProductoService _service;
@@ -34,7 +33,7 @@ public class ProductoController {
         Productos producto = _service.GetProductosById(id);
 
         if(producto == null){
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+            return ResponseEntity.status(HttpStatusCode.valueOf(400))
                     .body("No se encontraron los datos solicitados");
         }
 
@@ -50,6 +49,7 @@ public class ProductoController {
         if(producto == null){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error al crear el producto");
         }
+
         return ResponseEntity.status(HttpStatus.CREATED).body(producto);
 
     }
@@ -67,15 +67,15 @@ public class ProductoController {
         return ResponseEntity.ok("Producto eliminado correctamente");
     }
 
-        @PutMapping("/UpdateProducto/{id}")
-        public ResponseEntity<?> UpdateProductoById (@PathVariable Long id, @RequestBody Productos prod)
-        {
-            Productos producto = _service.UpdateProductoById(id, prod);
+    @PutMapping("/UpdateProducto/{id}")
+    public ResponseEntity<?> UpdateProductoById (@PathVariable Long id, @RequestBody Productos prod)
+    {
+        Productos producto = _service.UpdateProductoById(id, prod);
 
-            if(producto == null) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No se encontraron los datos a actualizar");
-            }
-
-            return ResponseEntity.ok(producto);
+        if(producto == null) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("No se encontraron los datos a actualizar");
         }
+
+        return ResponseEntity.ok(producto);
+    }
 }
