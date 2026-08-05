@@ -50,7 +50,6 @@ public class ProductoController {
         if(producto == null){
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Error al crear el producto");
         }
-
         return ResponseEntity.status(HttpStatus.CREATED).body(producto);
 
     }
